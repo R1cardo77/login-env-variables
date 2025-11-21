@@ -9,6 +9,19 @@ async function loadEnv() {
         const [key, value] = line.split('=');
         if (key && value) ENV[key.trim()] = value.trim();
     });
+
+    applyPlaceholders(); 
+}
+
+// Aplicar placeholders según la variable de entorno
+function applyPlaceholders() {
+    if (ENV.SHOW_PLACEHOLDERS === "true") {
+        document.getElementById('username').placeholder = "Ingresa tu usuario";
+        document.getElementById('password').placeholder = "Ingresa tu contraseña";
+    } else {
+        document.getElementById('username').placeholder = "";
+        document.getElementById('password').placeholder = "";
+    }
 }
 
 async function login() {
@@ -29,5 +42,5 @@ async function login() {
         "Respuesta: " + JSON.stringify(data);
 }
 
-// Cargar variables al iniciar
+// Ejecutar al iniciar
 loadEnv();
